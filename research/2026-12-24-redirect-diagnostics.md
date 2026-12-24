@@ -4,6 +4,21 @@
 
 Could the Sora Explore page still exist behind the redirect, and can the redirect be disabled?
 
+## Authentication context
+
+The redirect observation above came from the research browser, which does not share the user's ChatGPT browser profile, cookies, or authenticated session. Therefore it is an **unauthenticated observation only**. It cannot establish whether an already signed-in user would receive the same redirect.
+
+Sora historically used OpenAI account sign-in; it would be inaccurate to conclude from this unauthenticated check alone that the user needs a separate Sora account. The research environment was not given, and does not need, the user's credentials, cookies, session tokens, or account access.
+
+To compare behavior in an already-authenticated browser without sharing credentials:
+
+1. In the browser profile where ChatGPT is already signed in, open DevTools → Network and enable Preserve log.
+2. Navigate to `https://sora.chatgpt.com/explore`.
+3. Select the first `Document` request and note only its **Status Code** and any **Location** response header.
+4. Do not export a HAR or share Request Headers, `Cookie`, `Set-Cookie`, `Authorization`, or any token-bearing URL. Those values are private and unnecessary for this diagnosis.
+
+If the user's own browser still receives a redirect despite an active ChatGPT session, possibilities include an unconditional retirement redirect, an expired/unavailable Sora-specific session, or a route that no longer serves the former application. Only the first response from that user's browser can distinguish those possibilities; the research browser cannot inspect it.
+
 ## What was observed
 
 Opening `https://sora.chatgpt.com/explore` in the research browser navigated to:
