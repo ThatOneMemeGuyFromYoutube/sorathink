@@ -1,0 +1,5 @@
+/*
+ * Copy direct video URLs that are already present in visible page elements.
+ * Guarded to sora.chatgpt.com. No fetch/XHR, hidden state, API calls, or downloads.
+ */
+javascript:(()=>{if(location.hostname!=="sora.chatgpt.com"){alert("Open a Sora page first.");return;}const visible=e=>{const n=e.tagName==="SOURCE"?e.closest("video"):e;const r=n&&n.getBoundingClientRect();const s=n&&getComputedStyle(n);return!!r&&r.width>0&&r.height>0&&s.visibility!=="hidden"&&s.display!=="none";};const urls=[...document.querySelectorAll("video[src],video source[src],a[href]")].filter(visible).map(e=>e.currentSrc||e.src||e.href).filter(u=>u&&/\.(mp4|webm|m3u8|mov)(?:[?#]|$)/i.test(u));const out=[...new Set(urls)].join("\n");if(!out){alert("No visible direct video URLs found in this page DOM.");return;}const fallback=()=>prompt("Visible video URLs:",out);if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(out).then(()=>alert("Copied "+new Set(urls).size+" visible video URL(s).")).catch(fallback);}else{fallback();}})();
