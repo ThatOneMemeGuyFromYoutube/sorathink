@@ -13,6 +13,7 @@ A dated, passive investigation of the publicly reachable Sora web surface after 
 ## Files
 
 - [Research report](research/2026-12-24-live-status.md) — evidence, limits, URLs to check manually, and a reproducible no-redirect header probe.
+- [Redirect diagnostics](research/2026-12-24-redirect-diagnostics.md) — what a no-follow request can establish, how to distinguish HTTP redirects from client-side navigation, and the latest direct-request limitation.
 - [Bookmarklets](bookmarklets/README.md) — one-step scrolling and collection of direct video links already present in the rendered Sora page DOM.
 - [No-redirect route probe](scripts/check-public-routes.sh) — requests only a short list of known public routes, does not follow redirects, and saves headers/body locally.
 
