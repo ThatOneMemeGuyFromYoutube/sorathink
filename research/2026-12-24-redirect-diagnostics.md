@@ -73,3 +73,33 @@ A HEAD request can behave differently from a GET request, so prefer the GET comm
 The browser still sends `/explore` to a Sora login route, but this investigation has not recovered an Explore document or verified an operational Sora feed behind it. OpenAI's published discontinuation notice says the Sora web/app experience ended April 26, 2026 and the API ended September 24, 2026. There is no evidence in this check that simply suppressing a redirect would reactivate the discontinued product.
 
 The supported route to recover a former user's own creations remains the official [Sora sunset/export page](https://sora.chatgpt.com/sunset).
+
+
+## Post-shutdown residual-service hypothesis
+
+The user's observation that parts of Sora appeared to flicker for several weeks after the consumer shutdown is plausible and is not contradicted by the official schedule. OpenAI published two distinct shutdown dates:
+
+- **April 26, 2026:** Sora web and app experiences discontinued.
+- **September 24, 2026:** Sora API discontinued.
+
+The gap means the consumer app and API did not share one single retirement date. It is consistent with some service infrastructure, API capability, export/media storage, or internal systems remaining deployed after the consumer UI was retired. It does **not**, by itself, establish that the former consumer Explore feed or generation workflow remained supported.
+
+OpenAI's current API deprecations documentation defines a model/endpoint in the **Shutdown** state as no longer accepting requests through the standard API. The current table lists the Videos API and Sora 2 models with a September 24, 2026 shutdown date and no one-to-one replacement:
+https://developers.openai.com/api/docs/deprecations
+
+### Community reports (anecdotal)
+
+Search results surfaced a Reddit discussion dated **April 28, 2026**, two days after the consumer shutdown date, in which users described the Sora app appearing blank and then becoming visible/partly usable again; one comment reported submissions appearing to go through while other attempts failed or disappeared:
+https://www.reddit.com/r/SoraAi/comments/1sy3776
+
+This is anecdotal user testimony, not a service-status record or independently verified test. It supports only the narrow conclusion that users reported inconsistent residual behavior shortly after the shutdown date. It does not establish a supported access method, continued functionality weeks later, or availability now.
+
+### Safe research boundary
+
+The remaining research can document publicly served pages and assets, published API lifecycle state, public archive captures, and the behavior of ordinary non-authenticated requests. It can also explain response codes observed by the user in their own browser without collecting credentials or session material.
+
+This project will not attempt to revive the retired service by replaying private authenticated requests, forging or reusing tokens, bypassing a login/retirement gate, calling undocumented privileged endpoints, or accessing another user's unexported videos. Those techniques would not establish that the old product is still offered or that access is authorized.
+
+### Updated assessment
+
+A frontend-first or staggered shutdown is a credible explanation for short-lived post-shutdown behavior. The best-supported conclusion is **staggered retirement plus possible residual infrastructure**, not proof that Sora's former consumer experience is secretly still available. As of this report date, OpenAI documents the Sora API as shut down and the official user-content recovery route as the sunset export page.
